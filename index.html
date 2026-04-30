@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil's Daily Non-Negotiables</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+ :root {
+   --black: #0a0a0a;
+   --card: #161616;
+   --card2: #1e1e1e;
+   --orange: #f97316;
+   --gold: #f5c842;
+   --white: #f0ebe0;
+   --muted: #666;
+   --green: #4ade80;
+   --red: #f87171;
+   --blue: #60a5fa;
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+ body {
+   background: var(--black);
+   color: var(--white);
+   font-family: 'DM Sans', sans-serif;
+   min-height: 100vh;
+   padding: 24px 16px 48px;
+   max-width: 480px;
+   margin: 0 auto;
+ }
+ /* HEADER */
+ .header {
+   text-align: center;
+   margin-bottom: 28px;
+ }
+ .header-tag {
+   font-size: 10px;
+   font-weight: 600;
+   letter-spacing: 4px;
+   text-transform: uppercase;
+   color: var(--orange);
+   margin-bottom: 6px;
+ }
+ .header h1 {
+   font-family: 'Bebas Neue', sans-serif;
+   font-size: 42px;
+   line-height: 1;
+   color: var(--white);
+   letter-spacing: 1px;
+ }
+ .header h1 span { color: var(--orange); }
+ .date-display {
+   font-size: 12px;
+   color: var(--muted);
+   margin-top: 6px;
+   font-weight: 500;
+ }
+ /* PROGRESS RING */
+ .progress-wrap {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   margin: 20px 0 28px;
+ }
+ .ring-container {
+   position: relative;
+   width: 110px;
+   height: 110px;
+ }
+ .ring-svg {
+   transform: rotate(-90deg);
+   width: 110px;
+   height: 110px;
+ }
+ .ring-bg { fill: none; stroke: #222; stroke-width: 8; }
+ .ring-fill {
+   fill: none;
+   stroke: var(--orange);
+   stroke-width: 8;
+   stroke-linecap: round;
+   stroke-dasharray: 283;
+   stroke-dashoffset: 283;
+   transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ .ring-text {
+   position: absolute;
+   inset: 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+ }
+ .ring-percent {
+   font-family: 'Bebas Neue', sans-serif;
+   font-size: 30px;
+   color: var(--orange);
+   line-height: 1;
+ }
+ .ring-label {
+   font-size: 9px;
+   color: var(--muted);
+   letter-spacing: 1px;
+   text-transform: uppercase;
+   margin-top: 2px;
+ }
+ .progress-msg {
+   font-size: 13px;
+   color: var(--muted);
+   margin-top: 10px;
+   text-align: center;
+   min-height: 18px;
+   transition: color 0.3s;
+ }
+ /* SECTION LABELS */
+ .section-label {
+   font-size: 9px;
+   font-weight: 700;
+   letter-spacing: 3px;
+   text-transform: uppercase;
+   color: var(--orange);
+   margin: 24px 0 10px;
+   padding-left: 4px;
+ }
+ /* CHECKLIST ITEMS */
+ .item {
+   background: var(--card);
+   border-radius: 14px;
+   padding: 14px 16px;
+   margin-bottom: 8px;
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   cursor: pointer;
+   border: 1px solid #222;
+   transition: all 0.2s ease;
+   user-select: none;
+ }
+ .item:active { transform: scale(0.98); }
+ .item.done { border-color: #2a2a2a; background: #111; }
+ .checkbox {
+   width: 26px;
+   height: 26px;
+   border-radius: 8px;
+   border: 2px solid #333;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   transition: all 0.25s ease;
+   font-size: 14px;
+ }
+ .item.done .checkbox {
+   background: var(--green);
+   border-color: var(--green);
+ }
+ .item-content { flex: 1; }
+ .item-time {
+   font-size: 10px;
+   font-weight: 600;
+   letter-spacing: 1.5px;
+   text-transform: uppercase;
+   margin-bottom: 2px;
+   transition: color 0.2s;
+ }
+ .item-text {
+   font-size: 14px;
+   font-weight: 500;
+   color: var(--white);
+   line-height: 1.3;
+   transition: color 0.2s;
+ }
+ .item.done .item-text {
+   color: var(--muted);
+   text-decoration: line-through;
+   text-decoration-color: #444;
+ }
+ .item.done .item-time { color: #444; }
+ /* COLOUR ACCENTS PER SECTION */
+ .morning .item-time { color: var(--gold); }
+ .food .item-time { color: var(--orange); }
+ .evening .item-time { color: var(--blue); }
+ .night .item-time { color: #a78bfa; }
+ .always .item-time { color: var(--green); }
+ /* STREAK */
+ .streak-box {
+   background: linear-gradient(135deg, #1a0f00, #1f1200);
+   border: 1px solid #f9731630;
+   border-radius: 16px;
+   padding: 16px 20px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   margin: 24px 0 8px;
+ }
+ .streak-left { display: flex; align-items: center; gap: 12px; }
+ .streak-fire { font-size: 28px; }
+ .streak-count {
+   font-family: 'Bebas Neue', sans-serif;
+   font-size: 36px;
+   color: var(--orange);
+   line-height: 1;
+ }
+ .streak-word {
+   font-size: 11px;
+   color: var(--muted);
+   letter-spacing: 2px;
+   text-transform: uppercase;
+ }
+ .streak-best { text-align: right; font-size: 12px; color: var(--muted); }
+ .streak-best strong { color: var(--white); display: block; font-size: 18px; }
+ /* RESET BUTTON */
+ .reset-btn {
+   width: 100%;
+   background: #1a1a1a;
+   border: 1px solid #2a2a2a;
+   border-radius: 12px;
+   padding: 14px;
+   color: var(--muted);
+   font-family: 'DM Sans', sans-serif;
+   font-size: 13px;
+   font-weight: 600;
+   letter-spacing: 1px;
+   text-transform: uppercase;
+   cursor: pointer;
+   margin-top: 24px;
+   transition: all 0.2s;
+ }
+ .reset-btn:hover { border-color: var(--orange); color: var(--orange); }
+ /* CELEBRATION */
+ .celebrate {
+   display: none;
+   text-align: center;
+   padding: 20px;
+   margin: 12px 0;
+   background: linear-gradient(135deg, #0a2a0a, #0f1a0f);
+   border: 1px solid #4ade8040;
+   border-radius: 16px;
+   animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ }
+ .celebrate.show { display: block; }
+ .celebrate-emoji { font-size: 36px; margin-bottom: 6px; }
+ .celebrate-text {
+   font-family: 'Bebas Neue', sans-serif;
+   font-size: 24px;
+   color: var(--green);
+   letter-spacing: 1px;
+ }
+ .celebrate-sub { font-size: 13px; color: #aaa; margin-top: 4px; }
+ @keyframes popIn {
+   from { opacity: 0; transform: scale(0.8); }
+   to { opacity: 1; transform: scale(1); }
+ }
+ .checkmark-anim {
+   animation: checkPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ }
+ @keyframes checkPop {
+   0% { transform: scale(0); }
+   70% { transform: scale(1.2); }
+   100% { transform: scale(1); }
+ }
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-tag">Daily Non-Negotiables</div>
+<h1>AKHIL'S<span> CODE</span></h1>
+<div class="date-display" id="dateDisplay"></div>
+</div>
+<!-- PROGRESS RING -->
+<div class="progress-wrap">
+<div class="ring-container">
+<svg class="ring-svg" viewBox="0 0 100 100">
+<circle class="ring-bg" cx="50" cy="50" r="45"/>
+<circle class="ring-fill" id="ringFill" cx="50" cy="50" r="45"/>
+</svg>
+<div class="ring-text">
+<div class="ring-percent" id="ringPercent">0%</div>
+<div class="ring-label">done</div>
+</div>
+</div>
+<div class="progress-msg" id="progressMsg">Start your day. Tick the first box. 💪</div>
+</div>
+<!-- CELEBRATION -->
+<div class="celebrate" id="celebrate">
+<div class="celebrate-emoji">🔥</div>
+<div class="celebrate-text">PERFECT DAY. DONE.</div>
+<div class="celebrate-sub">Brad Pitt mode: activated. See you at 4am tomorrow.</div>
+</div>
+<!-- MORNING -->
+<div class="section-label morning">🌅 Morning</div>
+<div class="morning">
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">4:00 AM</div>
+<div class="item-text">Wake up. Phone alarm across the room. Feet on floor.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">4:05 AM</div>
+<div class="item-text">Drink 500ml water immediately. No phone first.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">4:15 – 5:00 AM</div>
+<div class="item-text">Complete home workout — 3 rounds, no skipping.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">5:00 AM</div>
+<div class="item-text">1 cup green tea. No sugar. Ever.</div>
+</div>
+</div>
+</div>
+<!-- FOOD -->
+<div class="section-label food">🍽️ Eating Rules</div>
+<div class="food">
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">Every Meal</div>
+<div class="item-text">Eat protein first — paneer, dal, or curd. Then veg. Rice last.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">Before Every Meal</div>
+<div class="item-text">Drink a full glass of water 20 minutes before eating.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">All Day</div>
+<div class="item-text">Stay under 2,050 calories. Not 2,051. 2,050.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">All Day</div>
+<div class="item-text">Zero Swiggy. Zero Zomato. Zero delivery apps.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">All Day</div>
+<div class="item-text">Eat slowly. Phone down during every meal. No scrolling.</div>
+</div>
+</div>
+</div>
+<!-- HYDRATION -->
+<div class="section-label always">💧 Hydration</div>
+<div class="always">
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">All Day</div>
+<div class="item-text">Drink 3.8 litres of water. Bottle on desk always.</div>
+</div>
+</div>
+</div>
+<!-- EVENING -->
+<div class="section-label evening">🌆 Evening</div>
+<div class="evening">
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">Evening Snack</div>
+<div class="item-text">Makhana, roasted chana, or curd only. Nothing else.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">Evening</div>
+<div class="item-text">Take Creatine (5g) + Vitamin D3. Every single day.</div>
+</div>
+</div>
+</div>
+<!-- NIGHT -->
+<div class="section-label night">🌙 Night Rules</div>
+<div class="night">
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">9:00 PM</div>
+<div class="item-text">Kitchen closed. Last food of the day. No exceptions.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">9:15 PM</div>
+<div class="item-text">Brush teeth. Day is done. Signal to brain: eating is over.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">9:30 PM</div>
+<div class="item-text">Phone charger plugged in OUTSIDE your bedroom.</div>
+</div>
+</div>
+<div class="item" onclick="toggle(this)">
+<div class="checkbox"></div>
+<div class="item-content">
+<div class="item-time">10:00 PM</div>
+<div class="item-text">In bed. Eyes closed. Lights off. No negotiation.</div>
+</div>
+</div>
+</div>
+<!-- STREAK -->
+<div class="streak-box">
+<div class="streak-left">
+<div class="streak-fire">🔥</div>
+<div>
+<div class="streak-count" id="streakCount">0</div>
+<div class="streak-word">Day Streak</div>
+</div>
+</div>
+<div class="streak-best">
+<span>Best</span>
+<strong id="bestStreak">0</strong>
+</div>
+</div>
+<button class="reset-btn" onclick="resetDay()">↺ Reset for Tomorrow</button>
+<script>
+ const TOTAL = document.querySelectorAll('.item').length;
+ let streak = parseInt(localStorage.getItem('streak') || '0');
+ let best = parseInt(localStorage.getItem('best') || '0');
+ let lastComplete = localStorage.getItem('lastComplete') || '';
+ let savedState = JSON.parse(localStorage.getItem('checkState') || '[]');
+ // Date display
+ const now = new Date();
+ document.getElementById('dateDisplay').textContent =
+   now.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+ // Restore state
+ const items = document.querySelectorAll('.item');
+ if (savedState.length === items.length) {
+   items.forEach((item, i) => {
+     if (savedState[i]) markDone(item, false);
+   });
+ }
+ document.getElementById('streakCount').textContent = streak;
+ document.getElementById('bestStreak').textContent = best;
+ updateProgress();
+ function toggle(el) {
+   if (el.classList.contains('done')) {
+     el.classList.remove('done');
+     el.querySelector('.checkbox').innerHTML = '';
+   } else {
+     markDone(el, true);
+   }
+   saveState();
+   updateProgress();
+ }
+ function markDone(el, animate) {
+   el.classList.add('done');
+   const cb = el.querySelector('.checkbox');
+   cb.innerHTML = '✓';
+   if (animate) cb.classList.add('checkmark-anim');
+   setTimeout(() => cb.classList.remove('checkmark-anim'), 300);
+ }
+ function saveState() {
+   const state = Array.from(items).map(i => i.classList.contains('done'));
+   localStorage.setItem('checkState', JSON.stringify(state));
+ }
+ function updateProgress() {
+   const done = document.querySelectorAll('.item.done').length;
+   const pct = Math.round((done / TOTAL) * 100);
+   // Ring
+   const circumference = 283;
+   const offset = circumference - (circumference * pct / 100);
+   document.getElementById('ringFill').style.strokeDashoffset = offset;
+   document.getElementById('ringPercent').textContent = pct + '%';
+   // Message
+   const msgs = [
+     "Start your day. Tick the first box. 💪",
+     "Good start. Keep going. 🔥",
+     "You're moving. Don't stop now.",
+     "Halfway there. This is where it counts.",
+     "Almost. Don't quit with 3 left.",
+     "One more. Don't you dare stop.",
+   ];
+   const idx = Math.min(Math.floor((done / TOTAL) * (msgs.length - 1)), msgs.length - 2);
+   document.getElementById('progressMsg').textContent = msgs[idx];
+   // Celebrate
+   const cel = document.getElementById('celebrate');
+   if (done === TOTAL) {
+     cel.classList.add('show');
+     document.getElementById('progressMsg').textContent = "PERFECT DAY. You're unstoppable. 🔥";
+     // Streak
+     const today = new Date().toDateString();
+     if (lastComplete !== today) {
+       streak++;
+       localStorage.setItem('streak', streak);
+       localStorage.setItem('lastComplete', today);
+       lastComplete = today;
+       if (streak > best) {
+         best = streak;
+         localStorage.setItem('best', best);
+       }
+       document.getElementById('streakCount').textContent = streak;
+       document.getElementById('bestStreak').textContent = best;
+     }
+   } else {
+     cel.classList.remove('show');
+   }
+ }
+ function resetDay() {
+   if (!confirm('Reset all checkboxes for a new day?')) return;
+   items.forEach(item => {
+     item.classList.remove('done');
+     item.querySelector('.checkbox').innerHTML = '';
+   });
+   localStorage.removeItem('checkState');
+   document.getElementById('celebrate').classList.remove('show');
+   updateProgress();
+ }
+</script>
+</body>
+</html>
